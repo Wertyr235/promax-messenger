@@ -48,7 +48,9 @@
     ],
     "win": {
       "target": ["nsis", "portable"],
-      "icon": "electron/icon.ico"
+      "icon": "electron/icon.ico",
+      "sign": null,
+      "verifyUpdateCodeSignature": false
     },
     "mac": {
       "target": ["dmg", "zip"],

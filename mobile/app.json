@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "ProMax",
+    "slug": "promax-messenger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0ea5e9"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.promax.messenger",
+      "infoPlist": {
+        "NSCameraUsageDescription": "ProMax нужен доступ к камере для видео звонков",
+        "NSMicrophoneUsageDescription": "ProMax нужен доступ к микрофону для звонков"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0ea5e9"
+      },
+      "package": "com.promax.messenger",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Разрешите ProMax использовать камеру для видео звонков"
+        }
+      ]
+    ]
+  }
+}

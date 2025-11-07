@@ -199,6 +199,32 @@ io.on('connection', (socket) => {
     });
   });
 
+  // Handle WebRTC signaling for calls
+  socket.on('call_user', (data) => {
+    const targetUser = onlineUsers.get(data.userToCall);
+    if (targetUser) {
+      io.to(targetUser.socketId).emit('call_user', {
+        signal: data.signalData,
+        from: data.from,
+        name: data.name
+      });
+    }
+  });
+
+  socket.on('answer_call', (data) => {
+    const targetUser = onlineUsers.get(data.to);
+    if (targetUser) {
+      io.to(targetUser.socketId).emit('call_accepted', data.signal);
+    }
+  });
+
+  socket.on('end_call', (data) => {
+    const targetUser = onlineUsers.get(data.to);
+    if (targetUser) {
+      io.to(targetUser.socketId).emit('call_ended');
+    }
+  });
+
   // Handle disconnect
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.username}`);

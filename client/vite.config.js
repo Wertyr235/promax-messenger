@@ -16,5 +16,22 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true
+  },
+  define: {
+    'global': 'globalThis',
+    'process.env': {}
+  },
+  resolve: {
+    alias: {
+      'process': 'process/browser',
+      'buffer': 'buffer'
+    }
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      define: {
+        global: 'globalThis'
+      }
+    }
   }
 })
