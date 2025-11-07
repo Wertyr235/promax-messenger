@@ -8,6 +8,7 @@
     "server": "nodemon server/index.js",
     "client": "cd client && npm run dev",
     "build": "cd client && npm run build",
+    "build:vercel": "cd client && npm run build",
     "start": "node server/index.js",
     "electron": "electron .",
     "electron:dev": "concurrently \"npm run server\" \"wait-on http://localhost:5173 && electron .\"",
